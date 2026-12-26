@@ -5,6 +5,7 @@ import com.aetherspellbooks.compat.AetherCuriosBridge;
 import com.aetherspellbooks.config.ASConfig;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.EquipmentUtil;
+import io.wispforest.accessories.api.AccessoriesAPI;
 import io.wispforest.accessories.data.EntitySlotLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -40,7 +41,14 @@ public class ASAetherCuriosGameTests {
         helper.assertTrue(EntitySlotLoader.getEntitySlots(helper.getLevel(), EntityType.ARMOR_STAND).containsKey("aether:gloves_slot"),
                 "armor stands still use their native gloves slot");
         if (!enabled) {
-            helper.assertTrue(CuriosApi.getCurio(new ItemStack(AetherItems.IRON_RING.get())).isEmpty(), "the native ring has no bridge when disabled");
+            var ring = new ItemStack(AetherItems.IRON_RING.get());
+            if (ASConfig.hasCuriosCompatLayer()) {
+                helper.assertTrue(!AetherCuriosBridge.isBridged(ring) && AccessoriesAPI
+                        .getStackSlotTypes(player, ring).stream().anyMatch(t -> t.name().equals("aether:ring_slot")),
+                        "the layer must leave native Aether rings usable");
+            } else {
+                helper.assertTrue(CuriosApi.getCurio(ring).isEmpty(), "the native ring has no bridge when disabled");
+            }
             helper.getLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
             helper.succeed();
             return;

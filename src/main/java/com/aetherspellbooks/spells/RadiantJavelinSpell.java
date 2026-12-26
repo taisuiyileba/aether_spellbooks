@@ -59,7 +59,7 @@ public class RadiantJavelinSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.CHARGE_RAISED_HAND;
+        return SpellAnimations.ANIMATION_CHARGED_CAST;
     }
 
     @Override

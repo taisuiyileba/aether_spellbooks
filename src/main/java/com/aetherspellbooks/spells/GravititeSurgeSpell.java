@@ -69,12 +69,7 @@ public class GravititeSurgeSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.CHARGE_RAISED_HAND;
-    }
-
-    @Override
-    public AnimationHolder getCastFinishAnimation() {
-        return SpellAnimations.SELF_CAST_TWO_HANDS;
+        return SpellAnimations.STOMP;
     }
 
     @Override

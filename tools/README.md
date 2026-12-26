@@ -15,6 +15,7 @@ python -m pip install -r tools/requirements.txt
 | `accessory_art.py` | 项链、护手和披风的穿戴贴图，与 `AccessoryModels` 的盒式 UV 对应 |
 | `staff_models.py` | 五把法杖的模型与图集 |
 | `armor_art.py` | 两套法师甲模型、动画、图集、披风及图标 |
+| `combat_spell_art.py` | 四个战斗法术图标、三个投射物模型与材质、荆棘斩弧光贴图 |
 | `entity_art.py` | 施法生物、投射物、光环与粒子贴图 |
 | `dungeon_art.py` | 三种地牢宝库的 14 个立体模型与 33 张贴图（含圣物、守卫之魂与仪式光柱） |
 

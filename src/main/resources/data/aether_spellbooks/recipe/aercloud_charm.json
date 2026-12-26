@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "aether:ambrosium_shard"
+    },
+    "B": {
+      "item": "aether:blue_aercloud"
+    },
+    "E": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "G": {
+      "item": "aether:golden_aercloud"
+    }
+  },
+  "pattern": [
+    " A ",
+    "GBG",
+    " E "
+  ],
+  "result": {
+    "id": "aether_spellbooks:aercloud_charm"
+  }
+}

@@ -2,6 +2,10 @@ package com.aetherspellbooks.event;
 
 import com.aetherspellbooks.AetherSpellbooks;
 import com.aetherspellbooks.compat.AetherCuriosBridge;
+import com.aetherspellbooks.entity.GaleBarrier;
+import com.aetherspellbooks.entity.SkyAnchor;
+import com.aetherspellbooks.entity.SliderChargeShell;
+import com.aetherspellbooks.item.AercloudCharmItem;
 import com.aetherspellbooks.item.ZaniteFocusPendantItem;
 import com.aetherspellbooks.registry.ASItems;
 import com.aetherspellbooks.spells.FrostboundCrystalSpell;
@@ -49,6 +53,7 @@ public class ASEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!event.getEntity().level().isClientSide) {
             CloudSentinels.tick(event.getEntity());
+            AercloudCharmItem.tryRescue(event.getEntity());
         }
     }
 
@@ -57,16 +62,24 @@ public class ASEvents {
         FrostboundCrystalSpell.tickTrails();
     }
 
-    /** Frostbound crystals chill what they hit. */
+    /** Frostbound crystals chill what they hit; Slider Charge reduces incoming damage while charging. */
     @SubscribeEvent
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         FrostboundCrystalSpell.onCrystalHit(event.getEntity(), event.getSource());
+        float reduction = SliderChargeShell.getDamageReduction(event.getEntity());
+        if (reduction > 0f && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setAmount(event.getAmount() * (1f - reduction));
+        }
     }
 
-    /** The Valkyrie Mantle softens falls, like a Valkyrie gliding down. */
+    /** The Valkyrie Mantle softens falls, like a Valkyrie gliding down; Slider Charge cushions landings. */
     @SubscribeEvent
     public static void onFall(LivingFallEvent event) {
         LivingEntity entity = event.getEntity();
+        if (SliderChargeShell.isCharging(entity)) {
+            event.setDamageMultiplier(0f);
+            return;
+        }
         if (event.getDistance() > 3 && com.aetherspellbooks.compat.AccessoriesCompat.isEquipped(entity, ASItems.VALKYRIE_MANTLE.get())) {
             event.setDamageMultiplier(event.getDamageMultiplier() * MANTLE_FALL_DAMAGE_MULTIPLIER);
         }
@@ -76,5 +89,8 @@ public class ASEvents {
     public static void onServerStopped(ServerStoppedEvent event) {
         CloudSentinels.clear();
         FrostboundCrystalSpell.clearTrails();
+        SliderChargeShell.clearActive();
+        GaleBarrier.clearActive();
+        SkyAnchor.clearAll();
     }
 }

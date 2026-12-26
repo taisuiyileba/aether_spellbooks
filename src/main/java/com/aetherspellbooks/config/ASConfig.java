@@ -1,5 +1,6 @@
 package com.aetherspellbooks.config;
 
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class ASConfig {
@@ -89,7 +90,7 @@ public class ASConfig {
 
         builder.push("accessories");
         USE_CURIOS_SLOTS = builder
-                .comment("Move the player's six Aether accessory categories to Curios. Restart the server or reopen the world after changing this setting.")
+                .comment("Move the player's six Aether accessory categories to Curios. Ignored when the Accessories Curios compatibility layer is installed. Restart the server or reopen the world after changing this setting.")
                 .define("useCuriosSlots", true);
         PENDANT_MIN_SPELL_POWER = builder
                 .comment("Spell power bonus of the Zanite Focus Pendant when fully repaired (0.05 = +5%).")
@@ -164,7 +165,12 @@ public class ASConfig {
         return SPEC.isLoaded() && MODIFY_IRONS_VAULTS.get();
     }
 
+    public static boolean hasCuriosCompatLayer() {
+        return ModList.get().isLoaded("accessories_compat_layer") || ModList.get().isLoaded("cclayer");
+    }
+
     public static boolean useCuriosSlots() {
+        if (hasCuriosCompatLayer()) return false;
         return SPEC.isLoaded() ? USE_CURIOS_SLOTS.get() : USE_CURIOS_SLOTS.getDefault();
     }
 }

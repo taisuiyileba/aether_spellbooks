@@ -1,6 +1,7 @@
 package com.aetherspellbooks.client.accessory;
 
 import com.aetherspellbooks.compat.AetherCuriosBridge;
+import com.aetherspellbooks.config.ASConfig;
 import com.aetherspellbooks.registry.ASItems;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.AccessoriesContainer;
@@ -44,11 +45,13 @@ public enum WearableSlot {
             if (!aether.isEmpty()) {
                 return aether.is(target);
             }
-            if (!findAccessory(slots.get(curioSlot), stack -> stack.is(target)).isEmpty()
+            String sharedSlot = this == GLOVES && ASConfig.hasCuriosCompatLayer() ? "hand" : curioSlot;
+            if (!findAccessory(slots.get(sharedSlot), stack -> stack.is(target)).isEmpty()
                     || !findAccessory(slots.get("curio"), stack -> stack.is(target)).isEmpty()) {
                 return true;
             }
         }
+        if (ASConfig.hasCuriosCompatLayer()) return false;
         return CuriosApi.getCuriosInventory(player).map(inventory -> {
             var slots = inventory.getCurios();
             ItemStack aether = findCurio(slots.get("aether_" + aetherSlot), stack -> true);

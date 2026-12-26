@@ -42,7 +42,8 @@
                   "aether_spellbooks:summon_fire_minion",
                   "aether_spellbooks:solar_flare",
                   "aether_spellbooks:gravitite_surge",
-                  "aether_spellbooks:icestone_meteor"
+                  "aether_spellbooks:icestone_meteor",
+                  "aether_spellbooks:sky_anchor"
                 ],
                 "force": true
               }

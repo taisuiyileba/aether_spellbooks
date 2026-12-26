@@ -12,6 +12,8 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.AccessoriesAPI;
+import io.wispforest.accessories.api.slot.SlotReference;
+import io.wispforest.accessories.impl.PlayerEquipControl;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -46,6 +48,16 @@ public class ASAccessoriesGameTests {
                 ASItems.GRAVITITE_CASTING_GLOVES.get(), List.of("aether:gloves_slot", "hands"),
                 ASItems.VALKYRIE_MANTLE.get(), List.of("aether:cape_slot", "back"));
         expected.forEach((item, slots) -> {
+            if (ASConfig.hasCuriosCompatLayer()) {
+                var accessories = AccessoriesCapability.get(player);
+                accessories.getHolder().equipControl(PlayerEquipControl.MUST_NOT_CROUCH);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+                NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND));
+                helper.assertTrue(player.getMainHandItem().isEmpty() && accessories.getContainers().values().stream()
+                                .anyMatch(c -> c.getSize() > 0 && c.getAccessories().getItem(0).is(item)),
+                        item + " must equip via Accessories from use, hand=" + player.getMainHandItem());
+                return;
+            }
             // With the bridge disabled, occupy the native slot so Accessories cannot intercept use.
             var nativeSlot = AccessoriesCapability.get(player).getContainers().get(slots.getFirst());
             if (nativeSlot != null) {
@@ -105,6 +117,18 @@ public class ASAccessoriesGameTests {
             String aetherSlot = slots.get(0);
             String curiosSlot = slots.get(1);
             var stack = new ItemStack(item);
+            if (ASConfig.hasCuriosCompatLayer()) {
+                String mapped = curiosSlot.equals("hands") ? "hand" : curiosSlot;
+                var types = AccessoriesAPI.getStackSlotTypes(player, stack).stream().map(t -> t.name()).toList();
+                for (String id : List.of(aetherSlot, mapped)) {
+                    var ref = SlotReference.of(player, id, 0);
+                    helper.assertTrue(types.contains(id) && AccessoriesAPI.canInsertIntoSlot(stack, ref),
+                            item + " must fit " + id + ", got " + types);
+                    helper.assertTrue(!AccessoriesAPI.getAttributeModifiers(stack, ref).getAttributeModifiers(true).isEmpty(),
+                            item + " must grant attributes in " + id);
+                }
+                return;
+            }
             var types = AccessoriesAPI.getStackSlotTypes(player, stack).stream().map(t -> t.name()).toList();
             helper.assertTrue(usesCurios ? !types.contains(aetherSlot) : types.equals(List.of(aetherSlot)),
                     item + " has unexpected Accessories slots " + types);
@@ -145,7 +169,12 @@ public class ASAccessoriesGameTests {
 
     @GameTest(template = "empty", batch = "aether_spellbooks_accessories", timeoutTicks = 60)
     public static void genericCuriosPendantWearsAndMantleSoftensFalls(GameTestHelper helper) {
-        checkEffects(helper, false, "curio", "curio");
+        if (ASConfig.hasCuriosCompatLayer()) {
+            // No generic curio in the layer. Exercise explicit insertion into both native slots instead.
+            checkEffects(helper, false, "aether:pendant_slot", "aether:cape_slot");
+        } else {
+            checkEffects(helper, false, "curio", "curio");
+        }
     }
 
     @GameTest(template = "empty", batch = "aether_spellbooks_accessories", timeoutTicks = 40)
@@ -175,20 +204,25 @@ public class ASAccessoriesGameTests {
         double[] baseline = attrs.stream().mapToDouble(player::getAttributeValue).toArray();
         var items = List.of(ASItems.AMBROSIUM_RING.get(), ASItems.ZANITE_FOCUS_PENDANT.get(),
                 ASItems.GRAVITITE_CASTING_GLOVES.get(), ASItems.VALKYRIE_MANTLE.get());
+        // The layer exposes the shared Accessories inventory through Curios, without a generic curio.
+        boolean shared = ASConfig.hasCuriosCompatLayer();
+        var slots = shared ? List.of("ring", "necklace", "hands", "back")
+                : java.util.Collections.nCopies(items.size(), "curio");
         for (int i = 0; i < items.size(); i++) {
+            int index = shared ? 0 : i;
             var stack = new ItemStack(items.get(i));
-            var handler = inventory.getStacksHandler("curio").orElseThrow().getStacks();
-            helper.assertTrue(handler.isItemValid(i, stack), items.get(i) + " must fit the generic curio slot");
-            inventory.setEquippedCurio("curio", i, stack);
+            var handler = inventory.getStacksHandler(slots.get(i)).orElseThrow().getStacks();
+            helper.assertTrue(handler.isItemValid(index, stack), items.get(i) + " must fit " + slots.get(i));
+            inventory.setEquippedCurio(slots.get(i), index, stack);
         }
         helper.runAfterDelay(4, () -> {
-            double[] bonuses = {0.15, ZaniteFocusPendantItem.getSpellPowerBonus(
-                    inventory.getStacksHandler("curio").orElseThrow().getStacks().getStackInSlot(1)), 0.10, 0.08, 0.10, 50};
+            var pendant = inventory.getStacksHandler(slots.get(1)).orElseThrow().getStacks().getStackInSlot(shared ? 0 : 1);
+            double[] bonuses = {0.15, ZaniteFocusPendantItem.getSpellPowerBonus(pendant), 0.10, 0.08, 0.10, 50};
             for (int i = 0; i < attrs.size(); i++) {
                 double expected = baseline[i] + bonuses[i] * (i == 5 ? 1 : player.getAttribute(attrs.get(i)).getBaseValue());
                 assertAttribute(helper, player, attrs.get(i), expected, "generic curio equipped attribute " + i);
             }
-            for (int i = 0; i < items.size(); i++) inventory.setEquippedCurio("curio", i, ItemStack.EMPTY);
+            for (int i = 0; i < items.size(); i++) inventory.setEquippedCurio(slots.get(i), shared ? 0 : i, ItemStack.EMPTY);
         });
         helper.runAfterDelay(8, () -> {
             for (int i = 0; i < attrs.size(); i++) assertAttribute(helper, player, attrs.get(i), baseline[i], "removed generic attribute " + i);
@@ -237,6 +271,35 @@ public class ASAccessoriesGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "aether_spellbooks_accessories")
+    public static void accessorySurvivesPlayerReload(GameTestHelper helper) {
+        var player = tickingPlayer(helper);
+        var item = ASItems.ZANITE_FOCUS_PENDANT.get();
+        var pendant = new ItemStack(item);
+        pendant.setDamageValue(17);
+        if (ASConfig.useCuriosSlots()) {
+            CuriosApi.getCuriosInventory(player).orElseThrow().setEquippedCurio("necklace", 0, pendant);
+        } else {
+            AccessoriesCapability.get(player).getContainers().get("aether:pendant_slot").getAccessories().setItem(0, pendant);
+        }
+        helper.runAfterDelay(3, () -> {
+            var data = player.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            var restored = new FakePlayer(helper.getLevel(), player.getGameProfile());
+            helper.getLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+            restored.load(data);
+            helper.getLevel().addNewPlayer(restored);
+            helper.runAfterDelay(3, () -> {
+                var matches = new java.util.ArrayList<ItemStack>();
+                com.aetherspellbooks.compat.AccessoriesCompat.forEachEquipped(restored, s -> s.is(item), matches::add);
+                helper.assertTrue(matches.size() == 1 && matches.getFirst().getDamageValue() == 17
+                                && restored.getInventory().countItem(item) == 0,
+                        "reload must retain one worn pendant with its original damage");
+                helper.getLevel().removePlayerImmediately(restored, Entity.RemovalReason.DISCARDED);
+                helper.succeed();
+            });
+        });
+    }
+
     /** A disconnected GameTest player has no connection tick; run vanilla doTick from its world tick. */
     static FakePlayer tickingPlayer(GameTestHelper helper) {
         var player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "asb-live-stats")) {
@@ -278,8 +341,8 @@ public class ASAccessoriesGameTests {
             var mantleRef = inventory.attemptToEquipAccessory(mantle);
             helper.assertTrue(pendantRef != null && mantleRef != null, "Aether must accept both accessories");
             return new EquippedEffects(pendantRef.getStack(), () -> {
-                inventory.getContainers().get(pendantSlot).getAccessories().setItem(pendantRef.slot(), ItemStack.EMPTY);
-                inventory.getContainers().get(mantleSlot).getAccessories().setItem(mantleRef.slot(), ItemStack.EMPTY);
+                inventory.getContainers().get(pendantRef.slotName()).getAccessories().setItem(pendantRef.slot(), ItemStack.EMPTY);
+                inventory.getContainers().get(mantleRef.slotName()).getAccessories().setItem(mantleRef.slot(), ItemStack.EMPTY);
             });
         }
         var inventory = CuriosApi.getCuriosInventory(player).orElseThrow();

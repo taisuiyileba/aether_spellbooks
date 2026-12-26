@@ -80,7 +80,7 @@ final class NatureRenderCheck {
         }
     }
 
-    private static void prepare(MinecraftServer server, Vec3 field) {
+    static void prepare(MinecraftServer server, Vec3 field) {
         String at = "execute positioned " + coords(field) + " run ";
         command(server, "gamerule doDaylightCycle false");
         command(server, "gamerule doMobSpawning false");
@@ -107,7 +107,7 @@ final class NatureRenderCheck {
         command(server, "tp @p " + coords(field.add(0, 0, 4.8)) + " 180 6");
     }
 
-    private static void target(MinecraftServer server, Vec3 pos) {
+    static void target(MinecraftServer server, Vec3 pos) {
         command(server, "summon minecraft:husk " + coords(pos)
                 + " {Tags:[\"asb_nature_target\"],NoAI:1b,PersistenceRequired:1b,Health:60f,attributes:[{id:\"minecraft:generic.max_health\",base:60d}],Rotation:[0f,0f]}");
     }
@@ -116,7 +116,7 @@ final class NatureRenderCheck {
         return String.format(Locale.ROOT, "%.2f %.2f %.2f", p.x, p.y, p.z);
     }
 
-    private static void command(MinecraftServer server, String command) {
+    static void command(MinecraftServer server, String command) {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 }

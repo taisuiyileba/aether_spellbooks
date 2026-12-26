@@ -1,6 +1,7 @@
 package com.aetherspellbooks.compat;
 
 import com.aetherspellbooks.AetherSpellbooks;
+import com.aetherspellbooks.config.ASConfig;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.slot.SlotEntryReference;
 import io.wispforest.accessories.api.slot.SlotReference;
@@ -43,6 +44,8 @@ public final class AetherCuriosBridge {
     private AetherCuriosBridge() {}
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // The compatibility layer converts Curios providers to Accessories at registration time.
+        if (ASConfig.hasCuriosCompatLayer()) return;
         // Curios' own providers come first. Resolve tag membership at use time, including after a data reload.
         event.registerItem(CuriosCapability.ITEM,
                 (stack, unused) -> isBridged(stack) ? new ItemizedCurioCapability(CURIO, stack) : null,

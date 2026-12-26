@@ -48,7 +48,12 @@ public class AechorFlowerSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.CHARGE_RAISED_HAND;
+        return SpellAnimations.CHARGE_WAVY_ANIMATION;
+    }
+
+    @Override
+    public AnimationHolder getCastFinishAnimation() {
+        return SpellAnimations.TOUCH_GROUND_ANIMATION;
     }
 
     @Override

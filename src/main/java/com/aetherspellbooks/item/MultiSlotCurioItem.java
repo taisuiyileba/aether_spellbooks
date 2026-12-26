@@ -1,5 +1,7 @@
 package com.aetherspellbooks.item;
 
+import com.aetherspellbooks.compat.AccessoriesCompat;
+import com.aetherspellbooks.config.ASConfig;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.item.curios.CurioBaseItem;
@@ -37,12 +39,13 @@ public class MultiSlotCurioItem extends CurioBaseItem {
 
     /** Attributes and active effects use the same policy, including Curios' generic slot. */
     public boolean supportsSlot(String identifier) {
-        return "curio".equals(identifier) || slots.contains(identifier);
+        return "curio".equals(identifier) || slots.contains(AccessoriesCompat.curioSlotName(identifier));
     }
 
     @Override
     public boolean canEquipFromUse(SlotContext slotContext, ItemStack stack) {
-        return appliesTo(slotContext);
+        // The layer checks use before selecting a slot. Accessories validates the destination afterwards.
+        return slotContext == null ? ASConfig.hasCuriosCompatLayer() : appliesTo(slotContext);
     }
 
     @Override

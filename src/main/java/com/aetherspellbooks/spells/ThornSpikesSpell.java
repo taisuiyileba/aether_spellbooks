@@ -59,6 +59,11 @@ public class ThornSpikesSpell extends AetherSpell {
     }
 
     @Override
+    public AnimationHolder getCastFinishAnimation() {
+        return AnimationHolder.pass();
+    }
+
+    @Override
     public Optional<SoundEvent> getCastFinishSound() {
         return Optional.of(SoundEvents.AZALEA_BREAK);
     }

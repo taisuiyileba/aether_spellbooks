@@ -1,6 +1,7 @@
 package com.aetherspellbooks.gametest;
 
 import com.aetherspellbooks.AetherSpellbooks;
+import com.aetherspellbooks.config.ASConfig;
 import com.aetherspellbooks.item.ZaniteFocusPendantItem;
 import com.aetherspellbooks.registry.ASItems;
 import com.aetherspellbooks.registry.ASSpells;
@@ -24,10 +25,14 @@ public final class AccessorySyncCheck {
 
     private AccessorySyncCheck() {}
 
+    private static String syncSlot() {
+        return ASConfig.hasCuriosCompatLayer() ? "necklace" : "curio";
+    }
+
     static void tick(Minecraft mc, MinecraftServer server, int timer) {
         var expected = snapshot;
         if (expected != null && checkedStage < expected.stage()) {
-            var stack = CuriosApi.getCuriosInventory(mc.player).orElseThrow().getStacksHandler("curio")
+            var stack = CuriosApi.getCuriosInventory(mc.player).orElseThrow().getStacksHandler(syncSlot())
                     .orElseThrow().getStacks().getStackInSlot(0);
             int damage = stack.is(ASItems.ZANITE_FOCUS_PENDANT.get()) ? stack.getDamageValue() : -1;
             if (damage == expected.damage()
@@ -43,7 +48,7 @@ public final class AccessorySyncCheck {
                 var player = server.getPlayerList().getPlayer(uuid);
                 baseline = player.getAttributeValue(AttributeRegistry.SPELL_POWER);
                 base = player.getAttribute(AttributeRegistry.SPELL_POWER).getBaseValue();
-                CuriosApi.getCuriosInventory(player).orElseThrow().setEquippedCurio("curio", 0,
+                CuriosApi.getCuriosInventory(player).orElseThrow().setEquippedCurio(syncSlot(), 0,
                         new ItemStack(ASItems.ZANITE_FOCUS_PENDANT.get()));
             });
         }
@@ -66,7 +71,7 @@ public final class AccessorySyncCheck {
             server.execute(() -> {
                 var player = server.getPlayerList().getPlayer(uuid);
                 var inventory = CuriosApi.getCuriosInventory(player).orElseThrow();
-                var stack = inventory.getStacksHandler("curio").orElseThrow().getStacks().getStackInSlot(0);
+                var stack = inventory.getStacksHandler(syncSlot()).orElseThrow().getStacks().getStackInSlot(0);
                 switch (stage) {
                     case 1 -> {
                         var spell = ASSpells.STONEBREAKER_SHARD.get();
@@ -75,7 +80,7 @@ public final class AccessorySyncCheck {
                     }
                     case 2 -> stack.setDamageValue(stack.getMaxDamage() - 1);
                     case 3 -> stack.setDamageValue(0);
-                    case 4 -> inventory.setEquippedCurio("curio", 0, ItemStack.EMPTY);
+                    case 4 -> inventory.setEquippedCurio(syncSlot(), 0, ItemStack.EMPTY);
                     default -> throw new IllegalStateException("Unexpected synchronization stage " + stage);
                 }
             });
@@ -83,7 +88,7 @@ public final class AccessorySyncCheck {
     }
 
     private static void capture(ServerPlayer player, int stage) {
-        var stack = CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("curio")
+        var stack = CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler(syncSlot())
                 .orElseThrow().getStacks().getStackInSlot(0);
         int expectedDamage = switch (stage) {
             case 1, 4 -> 0;

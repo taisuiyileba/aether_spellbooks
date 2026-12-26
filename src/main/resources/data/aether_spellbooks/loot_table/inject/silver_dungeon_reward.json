@@ -44,9 +44,14 @@
                   "aether_spellbooks:cloud_sentinels",
                   "aether_spellbooks:aether_whirlwind",
                   "aether_spellbooks:aechor_flower",
+                  "aether_spellbooks:thorn_slash",
+                  "aether_spellbooks:holy_halo",
                   "aether_spellbooks:radiant_javelin",
                   "aether_spellbooks:thunderhead",
-                  "aether_spellbooks:aerwhale_song"
+                  "aether_spellbooks:aerwhale_song",
+                  "aether_spellbooks:gale_barrier",
+                  "aether_spellbooks:sky_anchor",
+                  "aether_spellbooks:ambrosium_wellspring"
                 ],
                 "force": true
               }
@@ -82,6 +87,21 @@
         {
           "type": "minecraft:item",
           "name": "aether_spellbooks:valkyrie_mantle"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.12
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aether_spellbooks:aercloud_charm"
         }
       ]
     },

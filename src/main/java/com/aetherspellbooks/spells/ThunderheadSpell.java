@@ -63,7 +63,7 @@ public class ThunderheadSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.CHARGE_RAISED_HAND;
+        return ASSpellAnimations.SKY_CALL_CHANNEL;
     }
 
     @Override

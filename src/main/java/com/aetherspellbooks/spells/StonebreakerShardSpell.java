@@ -7,6 +7,7 @@ import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import com.aetherspellbooks.util.ASFx;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -54,6 +55,11 @@ public class StonebreakerShardSpell extends AetherSpell {
     }
 
     @Override
+    public AnimationHolder getCastStartAnimation() {
+        return ASSpellAnimations.STONE_HURL;
+    }
+
+    @Override
     public Optional<SoundEvent> getCastFinishSound() {
         return Optional.of(SoundEvents.STONE_HIT);
     }
@@ -62,6 +68,7 @@ public class StonebreakerShardSpell extends AetherSpell {
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         var info = new java.util.ArrayList<MutableComponent>(List.of(
                 Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 1)),
+                Component.translatable("ui.aether_spellbooks.slow_duration", Utils.timeFromTicks(StonebreakerShard.STAGGER_TICKS, 1)),
                 Component.translatable("ui.irons_spellbooks.projectile_count", getShardCount(spellLevel)),
                 Component.translatable("ui.aether_spellbooks.dungeon_bonus", Utils.stringTruncation((StonebreakerShard.DUNGEON_MOB_MULTIPLIER - 1) * 100, 0))));
         if (getPierce(spellLevel) > 0) {

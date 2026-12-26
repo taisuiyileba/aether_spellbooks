@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "aether_spellbooks:stonebreaker_shard"
+    "aether_spellbooks:stonebreaker_shard",
+    "aether_spellbooks:slider_charge_shell"
   ]
 }

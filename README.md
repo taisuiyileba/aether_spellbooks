@@ -1,6 +1,8 @@
-# Aether Spellbooks 1.2.3 — NeoForge 1.21.1
+# Aether Spellbooks 1.2.4 — NeoForge 1.21.1
 
-Forge 1.20.1 版本位于同仓库的 [`1.20.1` 分支](https://github.com/taisuiyileba/aether_spellbooks/tree/1.20.1)。本目录是独立的 Minecraft 1.21.1 移植工程，包含 18 个法术、两种施法生物、两座神殿、法术书、饰品、两套盔甲和法杖／法剑，并包含地牢宝库与守卫召回。
+[1.2.4 中英文更新公告 / Release notes](docs/release-1.2.4.md) · 新增 9 个法术和境云护符。
+
+Forge 1.20.1 版本位于同仓库的 [`1.20.1` 分支](https://github.com/taisuiyileba/aether_spellbooks/tree/1.20.1)。本目录是独立的 Minecraft 1.21.1 移植工程，包含 27 个法术、两种施法生物、两座神殿、法术书、饰品、两套盔甲和法杖／法剑，并包含地牢宝库与守卫召回。
 
 原创代码及素材采用 [MIT License](LICENSE)。第三方模组、运行时引用的模型与纹理仍遵循各自许可证；本工程不将这些依赖打包进发布 JAR。
 
@@ -29,6 +31,8 @@ Gradle 的 `runClient` 单独使用 Accessories `1.1.0-beta.53+1.21.1`，适配�
 
 要使用天境原有的 Accessories 饰品栏，可在 `config/aether_spellbooks-common.toml` 的 `[accessories]` 段把 `useCuriosSlots` 设为 `false`，然后重进单人存档或重启服务端。关闭后，神能法戒、紫晶律动项链、重力晶施法护手和武神法者披风也能使用整合包提供的对应 Curios 槽或泛用 `curio` 槽。两套槽位中的属性、项链施法磨损和披风减伤均生效。
 
+安装 **Accessories Compatibility Layer** 后，本模组自动保留天境原生槽位，由兼容层管理共享槽位。此时 `useCuriosSlots` 的两种取值效果相同，配置文件里的设置会保留。四件联动饰品也可以分别使用 Accessories 的 `ring`、`necklace`、`hand` 和 `back` 槽。兼容层 0.1.13 需要 Accessories beta.53 或更高版本，单独使用天境内置的 beta.48 时无需升级。增删兼容层前建议先卸下饰品并备份存档。
+
 旧槽位取消时，已穿戴的装备和外观饰品会返还给玩家，取回后可重新穿戴。开启时使用天境内置的 Accessories 接口运行原有饰品效果。多人游戏以服务端配置为准。
 
 穿戴外观沿用天境的槽位分工。紫晶律动项链显示在胸前，重力晶施法护手显示在双手并随第一人称手臂移动，武神法者披风在背后随走路和潜行摆动。神能法戒以物品图标呈现。穿戴时优先采用天境槽的可见饰品，护手和项链会贴合法师甲，武神法者披风与法师甲共用一个背部显示位。
@@ -43,28 +47,39 @@ Gradle 的 `runClient` 单独使用 Accessories `1.1.0-beta.53+1.21.1`，适配�
 .\gradlew.bat runClient
 ```
 
-发布文件为 `build/libs/aether_spellbooks-1.21.1-1.2.3-neoforge.jar`。Linux/macOS 使用 `./gradlew`。
+发布文件为 `build/libs/aether_spellbooks-1.21.1-1.2.4-neoforge.jar`。Linux/macOS 使用 `./gradlew`。
 
 客户端截图检查沿用原工程：
 
 ```powershell
-$env:ASB_RENDER_CHECK = 'armor' # mobs / armor / weapons / items / books / spells / shrines / slider / dungeon / accessories / wearables / nature / overhead
+$env:ASB_RENDER_CHECK = 'armor' # mobs / armor / weapons / items / books / spells / shrines / slider / dungeon / accessories / wearables / nature / overhead / combat
 .\gradlew.bat runClient
 Remove-Item Env:ASB_RENDER_CHECK
 ```
 
 这些命令创建开发测试世界，截图写入 `run-client/screenshots/`。GameTest 类、空测试模板及测试世界数据包均不进入发布 JAR。
 
-使用 `nature` 录制两种自然法术的施法、命中和收招。使用 `overhead` 检查本地和远端施法者移动时的头顶模型跟随。
+使用 `combat` 检查四种战斗法术的飞行、折返、挥砍和命中。使用 `nature` 录制两种自然法术的施法、命中和收招。使用 `overhead` 检查本地和远端施法者移动时的头顶模型跟随。
 
-## 新增自然法术
+## 近期新增法术
 
 | 法术 | 学派 | 卷轴来源 | 要点 |
 |---|---|---|---|
+| 荆棘碎片 `thorn_shard` | 自然 | 铜 | 瞬发一枚直线飞行的天根木棘刺，命中后减速 1 秒。每级都只射一枚，不施加中毒。冷却 1 秒 |
+| 神圣光环 `holy_halo` | 神圣 | 银 | 贯穿敌人，飞出 14 格或遇墙后停留半秒，随后飞回施法者身边。往返各能命中同一目标一次，回程碰墙消散。冷却 3 秒 |
+| 荆棘斩 `thorn_slash` | 自然 | 银 | 挥动带刺藤鞭，横扫前方 3.5 格、150° 扇形区域，叠加武器近战伤害并附带 3 秒中毒。冷却 10 秒 |
+| 魔石冲撞 `slider_charge` | 末影 | 铜 | 减伤冲撞，撞墙产生震荡波，潜行急停 |
+| 逆风壁垒 `gale_barrier` | 唤魔 | 铜、银 | 反弹敌方投射物，推开敌人，加速友方投射物 |
+| 天穹锚点 `sky_anchor` | 末影 | 银、金 | 再次施放回到锚点并获得缓降 |
+| 神能圣泉 `ambrosium_wellspring` | 神圣 | 铜、银 | 净化负面效果，为友军恢复生命和饥饿值 |
+| 神能明灯 `ambrosium_lantern` | 神圣 | 铜 | 照明、探测宝箱与敌人，净化宝箱怪 |
+| 猩红飞弹 `crimson_bolt` | 猩红 | 铜 | 瞬发一枚血晶，命中后按铁魔法的吸血机制恢复生命，吸血比例 15%。冷却 2 秒 |
 | 荆棘地刺 `thorn_spikes` | 自然 | 铜 | 三列荆棘向前推进 7～11 格，可以越过一格台阶。命中附带 1.5 秒减速 II，每个目标每次施法最多受击一次 |
 | 箭毒花 `aechor_flower` | 自然 | 银 | 在头顶跟随 8～12 秒，收拢花冠后向 7 格内可见的敌人连射两根毒针，优先瞄准施法者刚击中的目标。每针造成自然伤害并施加 2 秒醺毒 |
 
-荆棘模型由 `tools/export_briar.py` 从 Blockbench 工程导出。卷轴图标与花冠贴图由 `tools/nature_spell_art.py` 生成。
+碎岩飞刃每次命中使目标减速 1.5 秒，对天境地牢生物额外造成 50% 伤害。5 级起齐射，7 级起穿透。各法术的默认属性与卷轴来源详见 [战斗法术](docs/combat_spells.md)。
+
+荆棘地刺和荆棘斩的藤蔓由 `tools/export_briar.py` 从 Blockbench 工程导出。四个战斗法术的图标、三种投射物模型和荆棘斩弧光由 `tools/combat_spell_art.py` 生成。
 
 ## 贴图与模型（法术书之外）
 
@@ -131,7 +146,7 @@ hammerDamagePerLevel = 2.0
 
 ## 验证
 
-当前源码的 `build` 和 87 项必要 GameTest 均已通过，包括 9 项饰品测试和 20 项地牢测试。地牢测试覆盖钥匙直接入包、跨维度及离线补发、背包已满、独立领奖与复活重置、房间保护、整座银牢恢复、滑行魔石防护和死者之王联动。此前的新增测试覆盖真实投掷施法和换手、各材质镐的投射物伤害与实际扣血、副手锋利附魔及物品快照、力量加成且不重复叠加工具伤害、工具筛选、普通法术仍被拒绝、幽冥锤唤醒与单次扣血、射程／墙体／实体遮挡、冒险与和平模式、地牢边界、移动目标、配置开关、原有挖矿和攻击时不挖方块。
+当前测试套件包括 124 项必要 GameTest，覆盖 15 项实用法术测试、16 项新增战斗测试、10 项饰品测试和 20 项地牢测试。地牢测试覆盖钥匙直接入包、跨维度及离线补发、背包已满、独立领奖与复活重置、房间保护、整座银牢恢复、滑行魔石防护和死者之王联动。此前的新增测试覆盖真实投掷施法和换手、各材质镐的投射物伤害与实际扣血、副手锋利附魔及物品快照、力量加成且不重复叠加工具伤害、工具筛选、普通法术仍被拒绝、幽冥锤唤醒与单次扣血、射程／墙体／实体遮挡、冒险与和平模式、地牢边界、移动目标、配置开关、原有挖矿和攻击时不挖方块。
 
 资源侧另有离线校验：`tools/` 下六个生成脚本的 `--check` 全部通过（法术书 3 本 2 模型、法剑与锻造 6 张、法杖 30 个文件、盔甲 27 个文件、生物与特效 31 个文件、地牢 33 张贴图与 14 个宝库模型），25 个 `.png.mcmeta` 的帧数、帧尺寸与帧序号均在图片范围内。
 

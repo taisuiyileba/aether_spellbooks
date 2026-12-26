@@ -142,9 +142,14 @@
                   "aether_spellbooks:valkyrie_lunge",
                   "aether_spellbooks:cloud_sentinels",
                   "aether_spellbooks:aether_whirlwind",
+                  "aether_spellbooks:holy_halo",
                   "aether_spellbooks:radiant_javelin",
                   "aether_spellbooks:thunderhead",
-                  "aether_spellbooks:aerwhale_song"
+                  "aether_spellbooks:aerwhale_song",
+                  "aether_spellbooks:gale_barrier",
+                  "aether_spellbooks:sky_anchor",
+                  "aether_spellbooks:ambrosium_wellspring",
+                  "aether_spellbooks:ambrosium_lantern"
                 ],
                 "force": true
               }
@@ -180,9 +185,14 @@
                   "aether_spellbooks:valkyrie_lunge",
                   "aether_spellbooks:cloud_sentinels",
                   "aether_spellbooks:aether_whirlwind",
+                  "aether_spellbooks:holy_halo",
                   "aether_spellbooks:radiant_javelin",
                   "aether_spellbooks:thunderhead",
-                  "aether_spellbooks:aerwhale_song"
+                  "aether_spellbooks:aerwhale_song",
+                  "aether_spellbooks:gale_barrier",
+                  "aether_spellbooks:sky_anchor",
+                  "aether_spellbooks:ambrosium_wellspring",
+                  "aether_spellbooks:ambrosium_lantern"
                 ],
                 "force": true
               }
@@ -218,6 +228,11 @@
         {
           "type": "minecraft:item",
           "name": "aether_spellbooks:valkyrie_mantle",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether_spellbooks:aercloud_charm",
           "weight": 2
         },
         {

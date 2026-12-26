@@ -39,7 +39,7 @@ import java.util.UUID;
 
 /**
  * Development-only visual check (excluded from the jar). With the environment variable ASB_RENDER_CHECK set to
- * "mobs" (or "1"), "armor", "weapons", "items", "books", "spells", "shrines", "slider", "dungeon" or "accessories", the client creates a flat world, sets up that scene, saves screenshots
+ * "mobs" (or "1"), "armor", "weapons", "items", "books", "spells", "combat", "shrines", "slider", "dungeon" or "accessories", the client creates a flat world, sets up that scene, saves screenshots
  * (run/screenshots/asb_*.png) and quits.
  */
 @EventBusSubscriber(modid = AetherSpellbooks.MODID, value = Dist.CLIENT)
@@ -348,13 +348,25 @@ public class ClientRenderCheck {
             timer = 0;
             mc.options.hideGui = true;
             origin = mc.player.position().add(0, 0, -6);
-            if ("nature".equals(SCENE) || "overhead".equals(SCENE)) return;
+            if ("combat".equals(SCENE) || "nature".equals(SCENE) || "overhead".equals(SCENE) || "utility".equals(SCENE) || "animations".equals(SCENE)) return;
             shots = sceneShots();
             run(server, setupCommands().toArray(String[]::new));
             return;
         }
         if ("overhead".equals(SCENE)) {
             OverheadFollowCheck.tick(mc, server, timer);
+            return;
+        }
+        if ("combat".equals(SCENE)) {
+            CombatRenderCheck.tick(mc, server, timer);
+            return;
+        }
+        if ("utility".equals(SCENE)) {
+            UtilityRenderCheck.tick(mc, server, timer);
+            return;
+        }
+        if ("animations".equals(SCENE)) {
+            AnimationRenderCheck.tick(mc, server, timer);
             return;
         }
         if ("nature".equals(SCENE)) {

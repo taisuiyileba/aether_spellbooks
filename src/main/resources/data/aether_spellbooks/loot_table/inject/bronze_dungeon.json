@@ -25,8 +25,14 @@
                 "spells": [
                   "aether_spellbooks:aercloud_step",
                   "aether_spellbooks:stonebreaker_shard",
+                  "aether_spellbooks:thorn_shard",
+                  "aether_spellbooks:crimson_bolt",
                   "aether_spellbooks:thorn_spikes",
-                  "aether_spellbooks:zephyr_blast"
+                  "aether_spellbooks:zephyr_blast",
+                  "aether_spellbooks:slider_charge",
+                  "aether_spellbooks:gale_barrier",
+                  "aether_spellbooks:ambrosium_wellspring",
+                  "aether_spellbooks:ambrosium_lantern"
                 ],
                 "force": true
               }
