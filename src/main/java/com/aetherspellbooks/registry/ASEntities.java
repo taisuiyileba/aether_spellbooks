@@ -2,22 +2,30 @@ package com.aetherspellbooks.registry;
 
 import com.aetherspellbooks.AetherSpellbooks;
 import com.aetherspellbooks.entity.AechorFlower;
-import com.aetherspellbooks.entity.ThornTrail;
 import com.aetherspellbooks.entity.AechorNeedle;
+import com.aetherspellbooks.entity.AetherBolt;
 import com.aetherspellbooks.entity.AetherWhirlwind;
+import com.aetherspellbooks.entity.AmbrosiumLanternOrb;
+import com.aetherspellbooks.entity.AmbrosiumWellspring;
+import com.aetherspellbooks.entity.GaleBarrier;
 import com.aetherspellbooks.entity.GuardianSoul;
+import com.aetherspellbooks.entity.HolyHalo;
 import com.aetherspellbooks.entity.IcestoneMeteor;
 import com.aetherspellbooks.entity.RadiantJavelin;
-import com.aetherspellbooks.entity.SpectralAerwhale;
-import com.aetherspellbooks.entity.StormBolt;
-import com.aetherspellbooks.entity.StormCloud;
+import com.aetherspellbooks.entity.SkyAnchor;
+import com.aetherspellbooks.entity.SliderChargeShell;
 import com.aetherspellbooks.entity.SolarBoltProjectile;
 import com.aetherspellbooks.entity.SolarOrb;
+import com.aetherspellbooks.entity.SpectralAerwhale;
 import com.aetherspellbooks.entity.StonebreakerShard;
-import com.aetherspellbooks.entity.ZephyrOrbProjectile;
+import com.aetherspellbooks.entity.StormBolt;
+import com.aetherspellbooks.entity.StormCloud;
 import com.aetherspellbooks.entity.SummonedFireMinion;
 import com.aetherspellbooks.entity.SummonedMoa;
+import com.aetherspellbooks.entity.ThornArc;
+import com.aetherspellbooks.entity.ThornTrail;
 import com.aetherspellbooks.entity.ThunderCrystalProjectile;
+import com.aetherspellbooks.entity.ZephyrOrbProjectile;
 import com.aetherspellbooks.entity.mob.AetherSpellcaster;
 import com.aetherspellbooks.entity.mob.SolarAcolyte;
 import com.aetherspellbooks.entity.mob.ValkyrieSorceress;
@@ -38,6 +46,26 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ASEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, AetherSpellbooks.MODID);
+
+    public static final RegistryObject<EntityType<AetherBolt>> THORN_SHARD = ENTITIES.register("thorn_shard",
+            () -> EntityType.Builder.<AetherBolt>of(AetherBolt::new, MobCategory.MISC)
+                    .sized(0.24f, 0.24f).noSave().clientTrackingRange(8).updateInterval(1)
+                    .build(AetherSpellbooks.id("thorn_shard").toString()));
+
+    public static final RegistryObject<EntityType<AetherBolt>> CRIMSON_BOLT = ENTITIES.register("crimson_bolt",
+            () -> EntityType.Builder.<AetherBolt>of(AetherBolt::new, MobCategory.MISC)
+                    .sized(0.3f, 0.3f).noSave().clientTrackingRange(8).updateInterval(1)
+                    .build(AetherSpellbooks.id("crimson_bolt").toString()));
+
+    public static final RegistryObject<EntityType<HolyHalo>> HOLY_HALO = ENTITIES.register("holy_halo",
+            () -> EntityType.Builder.<HolyHalo>of(HolyHalo::new, MobCategory.MISC)
+                    .sized(0.9f, 0.36f).noSave().clientTrackingRange(8).updateInterval(1)
+                    .build(AetherSpellbooks.id("holy_halo").toString()));
+
+    public static final RegistryObject<EntityType<ThornArc>> THORN_ARC = ENTITIES.register("thorn_arc",
+            () -> EntityType.Builder.<ThornArc>of(ThornArc::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).noSave().clientTrackingRange(8).updateInterval(1)
+                    .build(AetherSpellbooks.id("thorn_arc").toString()));
 
     public static final RegistryObject<EntityType<ThornTrail>> THORN_TRAIL = ENTITIES.register("thorn_trail",
             () -> EntityType.Builder.<ThornTrail>of(ThornTrail::new, MobCategory.MISC)
@@ -141,6 +169,47 @@ public class ASEntities {
                     .clientTrackingRange(80)
                     .updateInterval(1)
                     .build(AetherSpellbooks.id("icestone_meteor").toString()));
+
+    // --- Utility & defense spell entities ---
+    public static final RegistryObject<EntityType<SliderChargeShell>> SLIDER_CHARGE_SHELL = ENTITIES.register("slider_charge_shell",
+            () -> EntityType.Builder.<SliderChargeShell>of(SliderChargeShell::new, MobCategory.MISC)
+                    .sized(1.6f, 2.0f)
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(AetherSpellbooks.id("slider_charge_shell").toString()));
+
+    public static final RegistryObject<EntityType<GaleBarrier>> GALE_BARRIER = ENTITIES.register("gale_barrier",
+            () -> EntityType.Builder.<GaleBarrier>of(GaleBarrier::new, MobCategory.MISC)
+                    .sized(1.0f, 3.0f)
+                    .noSave()
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build(AetherSpellbooks.id("gale_barrier").toString()));
+
+    public static final RegistryObject<EntityType<SkyAnchor>> SKY_ANCHOR = ENTITIES.register("sky_anchor",
+            () -> EntityType.Builder.<SkyAnchor>of(SkyAnchor::new, MobCategory.MISC)
+                    .sized(0.8f, 1.8f)
+                    .noSave()
+                    .clientTrackingRange(12)
+                    .updateInterval(2)
+                    .build(AetherSpellbooks.id("sky_anchor").toString()));
+
+    public static final RegistryObject<EntityType<AmbrosiumWellspring>> AMBROSIUM_WELLSPRING = ENTITIES.register("ambrosium_wellspring",
+            () -> EntityType.Builder.<AmbrosiumWellspring>of(AmbrosiumWellspring::new, MobCategory.MISC)
+                    .sized(1.0f, 0.5f)
+                    .noSave()
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .build(AetherSpellbooks.id("ambrosium_wellspring").toString()));
+
+    public static final RegistryObject<EntityType<AmbrosiumLanternOrb>> AMBROSIUM_LANTERN_ORB = ENTITIES.register("ambrosium_lantern_orb",
+            () -> EntityType.Builder.<AmbrosiumLanternOrb>of(AmbrosiumLanternOrb::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f)
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(AetherSpellbooks.id("ambrosium_lantern_orb").toString()));
 
     // --- What a defeated dungeon boss leaves behind ---
     public static final RegistryObject<EntityType<GuardianSoul>> GUARDIAN_SOUL = ENTITIES.register("guardian_soul",

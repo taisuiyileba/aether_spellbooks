@@ -22,9 +22,12 @@ public final class RenderHelper {
     }
 
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float u, float v, int r, int g, int b, int a) {
-        Matrix4f poseMatrix = pose.pose();
+        vertex(consumer, pose.pose(), x, y, 0, u, v, r, g, b, a);
+    }
+
+    static void vertex(VertexConsumer consumer, Matrix4f poseMatrix, float x, float y, float z, float u, float v, int r, int g, int b, int a) {
         // Keep the normal world-up so emissive billboards remain bright from every camera angle.
-        consumer.vertex(poseMatrix, x, y, 0f)
+        consumer.vertex(poseMatrix, x, y, z)
                 .color(r, g, b, a)
                 .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)

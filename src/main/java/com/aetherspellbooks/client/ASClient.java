@@ -30,13 +30,20 @@ import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 public class ASClient {
 
     @SubscribeEvent
-    public static void registerBriarModels(ModelEvent.RegisterAdditional event) {
-        event.register(ThornTrailRenderer.HOOK);
-        event.register(ThornTrailRenderer.RUNNER);
+    public static void registerEffectModels(ModelEvent.RegisterAdditional event) {
+        event.register(SpellEffectModels.HOOK);
+        event.register(SpellEffectModels.RUNNER);
+        event.register(SpellEffectModels.THORN);
+        event.register(SpellEffectModels.HALO);
+        event.register(SpellEffectModels.CRIMSON);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ASEntities.THORN_SHARD.get(), AetherBoltRenderer::new);
+        event.registerEntityRenderer(ASEntities.CRIMSON_BOLT.get(), AetherBoltRenderer::new);
+        event.registerEntityRenderer(ASEntities.HOLY_HALO.get(), HolyHaloRenderer::new);
+        event.registerEntityRenderer(ASEntities.THORN_ARC.get(), ThornArcRenderer::new);
         event.registerEntityRenderer(ASEntities.THORN_TRAIL.get(), ThornTrailRenderer::new);
         event.registerEntityRenderer(ASEntities.AECHOR_FLOWER.get(), AechorFlowerRenderer::new);
         event.registerEntityRenderer(ASEntities.AECHOR_NEEDLE.get(), PoisonNeedleRenderer::new);
@@ -58,6 +65,12 @@ public class ASClient {
         event.registerEntityRenderer(ASEntities.STORM_BOLT.get(), StormBoltRenderer::new);
         event.registerEntityRenderer(ASEntities.SPECTRAL_AERWHALE.get(), SpectralAerwhaleRenderer::new);
         event.registerEntityRenderer(ASEntities.ICESTONE_METEOR.get(), IcestoneMeteorRenderer::new);
+        event.registerEntityRenderer(ASEntities.SLIDER_CHARGE_SHELL.get(), SliderChargeShellRenderer::new);
+        event.registerEntityRenderer(ASEntities.GALE_BARRIER.get(), GaleBarrierRenderer::new);
+        event.registerEntityRenderer(ASEntities.SKY_ANCHOR.get(), SkyAnchorRenderer::new);
+        event.registerEntityRenderer(ASEntities.AMBROSIUM_WELLSPRING.get(), AmbrosiumWellspringRenderer::new);
+        event.registerEntityRenderer(ASEntities.AMBROSIUM_LANTERN_ORB.get(), context -> new SpriteProjectileRenderer<>(context,
+                AetherSpellbooks.id("textures/block/ambrosium_lantern.png"), AetherSpellbooks.id("textures/entity/thunder_glow.png"), 0.52f, 1.15f, 16f));
         event.registerEntityRenderer(ASEntities.GUARDIAN_SOUL.get(), GuardianSoulRenderer::new);
         // Spellcasters use Iron's Spells' humanoid casting model with their own skins and layers
         event.registerEntityRenderer(ASEntities.VALKYRIE_SORCERESS.get(), context -> {

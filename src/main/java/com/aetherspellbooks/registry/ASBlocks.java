@@ -1,6 +1,7 @@
 package com.aetherspellbooks.registry;
 
 import com.aetherspellbooks.AetherSpellbooks;
+import com.aetherspellbooks.block.AmbrosiumLanternBlock;
 import com.aetherspellbooks.block.TemporaryAercloudBlock;
 import com.aetherspellbooks.block.TemporaryBlueAercloudBlock;
 import com.aetherspellbooks.dungeon.DungeonVaultBlock;
@@ -29,6 +30,17 @@ public class ASBlocks {
             () -> new TemporaryBlueAercloudBlock(cloudProperties(MapColor.COLOR_LIGHT_BLUE)));
     public static final RegistryObject<Block> TEMPORARY_GOLDEN_AERCLOUD = BLOCKS.register("temporary_golden_aercloud",
             () -> new TemporaryAercloudBlock(cloudProperties(MapColor.COLOR_YELLOW)));
+
+    public static final RegistryObject<Block> AMBROSIUM_LANTERN = BLOCKS.register("ambrosium_lantern",
+            () -> new AmbrosiumLanternBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .instabreak()
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
+                    .lightLevel(state -> 15)
+                    .sound(SoundType.AMETHYST)
+                    .pushReaction(PushReaction.DESTROY)));
 
     // --- Dungeon vaults: what a boss room's Treasure Chest becomes when its boss dies ---
     public static final RegistryObject<Block> CARVED_VAULT = BLOCKS.register("carved_vault", () -> new DungeonVaultBlock(VaultTier.CARVED));

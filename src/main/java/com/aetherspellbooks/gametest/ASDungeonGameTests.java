@@ -645,7 +645,8 @@ public class ASDungeonGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "dungeon")
+    // This interaction refreshes vaults within 64 blocks, including adjacent tests that are mid-claim.
+    @GameTest(template = "empty", batch = "dead_king_vault_refresh")
     public static void deadKingRevivalResetsVaultsOnlyWhenBothOptionsAllowIt(GameTestHelper helper) {
         AABB bounds = bounds(helper);
         clean(helper, bounds);

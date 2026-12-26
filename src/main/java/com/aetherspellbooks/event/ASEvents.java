@@ -1,6 +1,10 @@
 package com.aetherspellbooks.event;
 
 import com.aetherspellbooks.AetherSpellbooks;
+import com.aetherspellbooks.entity.GaleBarrier;
+import com.aetherspellbooks.entity.SkyAnchor;
+import com.aetherspellbooks.entity.SliderChargeShell;
+import com.aetherspellbooks.item.AercloudCharmItem;
 import com.aetherspellbooks.item.MultiSlotCurioItem;
 import com.aetherspellbooks.item.ZaniteFocusPendantItem;
 import com.aetherspellbooks.registry.ASItems;
@@ -42,6 +46,7 @@ public class ASEvents {
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase == TickEvent.Phase.END && !event.player.level().isClientSide) {
             CloudSentinels.tick(event.player);
+            AercloudCharmItem.tryRescue(event.player);
         }
     }
 
@@ -52,16 +57,24 @@ public class ASEvents {
         }
     }
 
-    /** Frostbound crystals chill what they hit. */
+    /** Frostbound crystals chill what they hit; Slider Charge reduces incoming damage while charging. */
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
         FrostboundCrystalSpell.onCrystalHit(event.getEntity(), event.getSource());
+        float reduction = SliderChargeShell.getDamageReduction(event.getEntity());
+        if (reduction > 0f && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setAmount(event.getAmount() * (1f - reduction));
+        }
     }
 
-    /** The Valkyrie Mantle softens falls, like a Valkyrie gliding down. */
+    /** The Valkyrie Mantle softens falls, like a Valkyrie gliding down; Slider Charge cushions landings. */
     @SubscribeEvent
     public static void onFall(LivingFallEvent event) {
         LivingEntity entity = event.getEntity();
+        if (SliderChargeShell.isCharging(entity)) {
+            event.setDamageMultiplier(0f);
+            return;
+        }
         if (event.getDistance() > 3 && CuriosApi.getCuriosInventory(entity)
                 .map(inventory -> inventory.findCurios(ASItems.VALKYRIE_MANTLE.get()).stream()
                         .anyMatch(slot -> ((MultiSlotCurioItem) slot.stack().getItem()).supportsSlot(slot.slotContext().identifier())))
@@ -74,5 +87,8 @@ public class ASEvents {
     public static void onServerStopped(ServerStoppedEvent event) {
         CloudSentinels.clear();
         FrostboundCrystalSpell.clearTrails();
+        SliderChargeShell.clearActive();
+        GaleBarrier.clearActive();
+        SkyAnchor.clearAll();
     }
 }

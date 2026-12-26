@@ -1,23 +1,16 @@
 package com.aetherspellbooks.client;
 
-import com.aetherspellbooks.AetherSpellbooks;
 import com.aetherspellbooks.entity.ThornTrail;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
 
 public class ThornTrailRenderer extends EntityRenderer<ThornTrail> {
-    public static final ResourceLocation HOOK = AetherSpellbooks.id("effect/briar_hook");
-    public static final ResourceLocation RUNNER = AetherSpellbooks.id("effect/briar_runner");
 
     public ThornTrailRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -45,7 +38,7 @@ public class ThornTrailRenderer extends EntityRenderer<ThornTrail> {
             pose.mulPose(Axis.XP.rotation((float) -Math.atan(slope)));
             float rootSize = (0.45f + 0.55f * sprung) * (1 - shrink * 0.85f);
             pose.scale(rootSize, rootSize, (float) Math.sqrt(1 + slope * slope));
-            draw(RUNNER, pose, buffer, light);
+            SpellEffectModels.draw(SpellEffectModels.RUNNER, pose, buffer, light);
             pose.popPose();
 
             float size = (0.59f + Math.min(i, 6) * 0.084f) * (1 - shrink);
@@ -54,17 +47,10 @@ public class ThornTrailRenderer extends EntityRenderer<ThornTrail> {
             pose.mulPose(Axis.YP.rotationDegrees(side * (17 + (i % 3) * 7)));
             pose.mulPose(Axis.XP.rotationDegrees(-32 * (1 - sprung) + recoil * 7 + shrink * 35));
             pose.scale(size * (0.65f + sprung * 0.35f), size * sprung, size);
-            draw(HOOK, pose, buffer, light);
+            SpellEffectModels.draw(SpellEffectModels.HOOK, pose, buffer, light);
             pose.popPose();
         }
         pose.popPose();
-    }
-
-    private void draw(ResourceLocation id, PoseStack pose, MultiBufferSource buffer, int light) {
-        var minecraft = Minecraft.getInstance();
-        var model = minecraft.getModelManager().getModel(id);
-        minecraft.getItemRenderer().renderModelLists(model, ItemStack.EMPTY, light, OverlayTexture.NO_OVERLAY,
-                pose, buffer.getBuffer(Sheets.cutoutBlockSheet()));
     }
 
     @Override

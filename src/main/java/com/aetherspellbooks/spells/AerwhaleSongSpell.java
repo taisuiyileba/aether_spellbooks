@@ -9,7 +9,6 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
-import io.redspace.ironsspellbooks.api.spells.SpellAnimations;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
@@ -62,12 +61,12 @@ public class AerwhaleSongSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.CHARGE_RAISED_HAND;
+        return ASSpellAnimations.AERWHALE_SONG_CHANNEL;
     }
 
     @Override
     public AnimationHolder getCastFinishAnimation() {
-        return SpellAnimations.CAST_T_POSE;
+        return ASSpellAnimations.AERWHALE_SONG_CALL;
     }
 
     @Override

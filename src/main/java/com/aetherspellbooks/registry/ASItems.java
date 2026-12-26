@@ -2,6 +2,7 @@ package com.aetherspellbooks.registry;
 
 import com.aetherspellbooks.AetherSpellbooks;
 import com.aetherspellbooks.dungeon.GuardianKind;
+import com.aetherspellbooks.item.AercloudCharmItem;
 import com.aetherspellbooks.item.AetherMageArmorItem;
 import com.aetherspellbooks.item.GuardianRelicItem;
 import com.aetherspellbooks.item.MultiSlotCurioItem;
@@ -71,6 +72,8 @@ public class ASItems {
             () -> new MultiSlotCurioItem(ItemPropertiesHelper.equipment(1).rarity(Rarity.RARE), Set.of("aether_cape", "back"),
                     new AttributeContainer(AttributeRegistry.HOLY_SPELL_POWER, 0.10, Operation.MULTIPLY_BASE),
                     new AttributeContainer(AttributeRegistry.MAX_MANA, 50, Operation.ADDITION)));
+    public static final RegistryObject<Item> AERCLOUD_CHARM = ITEMS.register("aercloud_charm",
+            AercloudCharmItem::new);
 
     // --- Mage armour: the Aether's Valkyrie and Phoenix sets reforged on a smithing table ---
     public static final RegistryObject<Item> VALKYRIE_MAGE_HELMET = mageArmor("valkyrie_mage_helmet", ASArmorMaterials.VALKYRIE_MAGE, ArmorItem.Type.HELMET);

@@ -42,7 +42,7 @@ import java.util.UUID;
 public class ASSpellGameTests {
     private static final String EMPTY = "empty";
 
-    private static ServerPlayer casterAt(GameTestHelper helper, double x, double y, double z, float yaw) {
+    static ServerPlayer casterAt(GameTestHelper helper, double x, double y, double z, float yaw) {
         ServerLevel level = helper.getLevel();
         FakePlayer player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "aether-spellbooks-test"));
         Vec3 pos = helper.absoluteVec(new Vec3(x, y, z));
@@ -52,12 +52,12 @@ public class ASSpellGameTests {
         return player;
     }
 
-    private static void cast(AbstractSpell spell, int level, ServerPlayer player) {
+    static void cast(AbstractSpell spell, int level, ServerPlayer player) {
         spell.onCast(player.level(), level, player, CastSource.SPELLBOOK, MagicData.getPlayerMagicData(player));
     }
 
     /** A floor so mobs stand still on solid ground; husks do not burn in daylight. */
-    private static void floor(GameTestHelper helper) {
+    static void floor(GameTestHelper helper) {
         for (int x = 0; x < 9; x++) {
             for (int z = 0; z < 9; z++) {
                 helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -65,7 +65,7 @@ public class ASSpellGameTests {
         }
     }
 
-    private static Husk husk(GameTestHelper helper, int x, int z) {
+    static Husk husk(GameTestHelper helper, int x, int z) {
         Husk husk = helper.spawn(EntityType.HUSK, new BlockPos(x, 1, z));
         husk.setPersistenceRequired();
         return husk;

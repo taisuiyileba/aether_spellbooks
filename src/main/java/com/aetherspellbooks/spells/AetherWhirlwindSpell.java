@@ -8,7 +8,6 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
-import io.redspace.ironsspellbooks.api.spells.SpellAnimations;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
@@ -55,12 +54,12 @@ public class AetherWhirlwindSpell extends AetherSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.ANIMATION_LONG_CAST;
+        return ASSpellAnimations.AETHER_WHIRLWIND_SWIRL;
     }
 
     @Override
     public AnimationHolder getCastFinishAnimation() {
-        return SpellAnimations.ANIMATION_LONG_CAST_FINISH;
+        return ASSpellAnimations.AETHER_WHIRLWIND_RELEASE;
     }
 
     @Override

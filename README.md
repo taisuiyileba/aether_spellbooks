@@ -1,11 +1,13 @@
 # Aether Spellbooks（天境魔法书）
 
-Iron's Spells 'n Spellbooks × The Aether 联动附属 · 版本 1.2.3 · MIT
+[1.2.4 中英文更新公告 / Release notes](docs/release-1.2.4.md) · 新增 9 个法术和境云护符。
+
+Iron's Spells 'n Spellbooks × The Aether 联动附属 · 版本 1.2.4 · MIT
 
 - 本目录：Forge 1.20.1。
 - [NeoForge 1.21.1 移植版](https://github.com/taisuiyileba/aether_spellbooks/blob/1.21.1/README.md)：独立构建工程与依赖说明。
 
-项目原创代码和素材采用 [MIT License](LICENSE)。依赖模组及运行时引用的第三方素材仍遵循各自许可证。下文的 v1.2～v1.6 标记为开发阶段记录，当前模组版本为 1.2.3。
+项目原创代码和素材采用 [MIT License](LICENSE)。依赖模组及运行时引用的第三方素材仍遵循各自许可证。下文的 v1.2～v1.6 标记为开发阶段记录，当前模组版本为 1.2.4。
 源码布局、工具入口和验证记录见 [开发文档索引](docs/README.md)，本次更新见 [更新记录](CHANGELOG.md)。
 
 ## 依赖
@@ -31,6 +33,7 @@ ASB_RENDER_CHECK=accessories ./gradlew runClient # 右键装备和天境饰品�
 ASB_RENDER_CHECK=wearables ./gradlew runClient   # 饰品的正面、背面与第一人称左右手检查
 ASB_RENDER_CHECK=items ./gradlew runClient   # 同上，生存背包里把本模组图标和铁魔法/Aether/原版的同类物品排在一起对比
 ASB_RENDER_CHECK=spells ./gradlew runClient  # 同上，对一排尸壳依次施放 v1.5 的法术并在关键时刻截图（asb_spell_*.png）
+ASB_RENDER_CHECK=combat ./gradlew runClient  # 检查四种新法术的飞行、折返、挥砍和命中
 ASB_RENDER_CHECK=nature ./gradlew runClient  # 录制两招自然法术的施法、命中及收招连续帧
 ASB_RENDER_CHECK=overhead ./gradlew runClient # 实机检查本地和远端施法者在移动时的头顶模型跟随
 ASB_RENDER_CHECK=shrines ./gradlew runClient # 同上（这个场景会开启结构生成），平坦世界里放置两座神殿，再去 Aether 找自然生成的神殿截图（asb_shrine_*.png）
@@ -54,18 +57,31 @@ python tools/accessory_art.py --check
 python tools/staff_models.py --check
 python tools/armor_art.py --check
 python tools/entity_art.py --check
+python tools/combat_spell_art.py --check
 ```
 
 省略 `--check` 即生成资源与 `build/art_preview/` 中的预览。早期美术和初始化数据脚本已归档至 `tools/legacy/`，会覆盖当前资源，不用于重建 1.1.0。神殿模板仍由 `tools/gen_structures.py` 管理。工具分类和依赖见 [工具说明](tools/README.md)。
 
 ## 内容
-### 法术（18 个）
+### 法术（27 个）
+
+[四种战斗法术的默认属性、卷轴来源和整合包配置](docs/combat_spells.md)
+
 | 法术 | 学派 | 地牢档次 | 要点 |
 |---|---|---|---|
+| 荆棘碎片 `thorn_shard` | 自然 | 铜 | 瞬发一枚直线飞行的天根木棘刺，命中后减速 1 秒。每级都只射一枚，不施加中毒。冷却 1 秒 |
+| 神圣光环 `holy_halo` | 神圣 | 银 | 贯穿敌人，飞出 14 格或遇墙后停留半秒，随后飞回施法者身边。往返各能命中同一目标一次，回程碰墙消散。冷却 3 秒 |
+| 荆棘斩 `thorn_slash` | 自然 | 银 | 挥动带刺藤鞭，横扫前方 3.5 格、150° 扇形区域，叠加武器近战伤害并附带 3 秒中毒。冷却 10 秒 |
+| 魔石冲撞 `slider_charge` | 末影 | 铜 | 减伤冲撞，撞墙产生震荡波，潜行急停 |
+| 逆风壁垒 `gale_barrier` | 唤魔 | 铜、银 | 反弹敌方投射物，推开敌人，加速友方投射物 |
+| 天穹锚点 `sky_anchor` | 末影 | 银、金 | 再次施放回到锚点并获得缓降 |
+| 神能圣泉 `ambrosium_wellspring` | 神圣 | 铜、银 | 净化负面效果，为友军恢复生命和饥饿值 |
+| 神能明灯 `ambrosium_lantern` | 神圣 | 铜 | 照明、探测宝箱与敌人，净化宝箱怪 |
+| 猩红飞弹 `crimson_bolt` | 猩红 | 铜 | 瞬发一枚血晶，命中后按铁魔法的吸血机制恢复生命，吸血比例 15%。冷却 2 秒 |
 | 荆棘地刺 `thorn_spikes` | 自然 | 铜 | 三列荆棘向前推进 7～11 格，可以越过一格台阶。命中附带 1.5 秒减速 II，每个目标每次施法最多受击一次 |
 | 箭毒花 `aechor_flower` | 自然 | 银 | 在头顶跟随 8～12 秒，收拢花冠后向 7 格内可见的敌人连射两根毒针，优先瞄准施法者刚击中的目标。每针造成自然伤害并施加 2 秒醺毒 |
 | 云阶术 `aercloud_step` | 唤魔 | 铜 | 临时境云平台；3 级起中心为弹跳蓝云，4 级起附带缓降 |
-| 碎岩飞刃 `stonebreaker_shard` | 自然 | 铜 | 翻滚的圣石块；**能打滑行魔石**；命中减速；5/9 级齐射 2/3 发，7 级起穿透 |
+| 碎岩飞刃 `stonebreaker_shard` | 自然 | 铜 | 翻滚的圣石块；**能打滑行魔石**；命中减速 1.5 秒，对天境地牢生物额外造成 50% 伤害；5/9 级齐射 2/3 发，7 级起穿透 |
 | 西风冲击 `zephyr_blast` | 唤魔 | 铜 | 风球爆开，范围击退，适合把敌人吹下浮岛 |
 | 风暴雷球 `thunder_crystal` | 雷电 | 银 | 追踪雷晶；3 级起电弧连锁 1~2 个额外目标 |
 | 召唤恐鸟 `summon_moa` | 唤魔 | 银 | 自动骑乘；蓝/白/黑恐鸟对应 3/4/8 次连跳 |
@@ -105,7 +121,7 @@ python tools/entity_art.py --check
 ![武神圣所](docs/screenshots/shrine_valkyrie_sanctum.png)
 ![烈阳祭坛](docs/screenshots/shrine_solar_altar.png)
 
-创造物品栏还提供全部 18 个法术从最低级到最高级的卷轴。生存模式下可从对应档次的天境地牢战利品和部分生物掉落中获得。
+创造物品栏还提供全部 27 个法术从最低级到最高级的卷轴。生存模式下可从对应档次的天境地牢战利品和部分生物掉落中获得。
 
 ### 法师盔甲（v1.3）
 把 Aether 的武神套和凤凰套在锻造台上升级成铁魔法风格的法师套：**天境奥术升级锻造模板 + Aether 盔甲 + 符文**（武神用神圣符文，凤凰用炽焰符文），附魔和耐久会保留下来。
@@ -205,11 +221,13 @@ hammerDamagePerLevel = 2.0
 
 规则、保护措施、物品来源与验证见 [地牢宝库与守卫召回](docs/dungeon_rematch.md)。实机截图：[宝库](docs/screenshots/dungeon_vaults_active.png)、[召回仪式](docs/screenshots/dungeon_ritual.png)、[背包图标](docs/screenshots/dungeon_inventory.png)。
 
-## 自动化测试（85 项，不会打进 jar）
+## 自动化测试（121 项，不会打进 jar）
 
 - `ASAccessoriesGameTests`（7 项）：两套对应槽位与泛用 `curio` 槽的装备、属性和主动效果；通过正常玩家 tick 验证四件饰品的实际属性添加与卸下后的移除，以及项链施法只磨损一次、磨损后实际加成增长、耗尽后移除加成、修复后恢复加成和披风减伤；强制放入不匹配的专用槽位时不会磨损或减伤。
 - `ASSliderCompatGameTests`（14 项）：真实投掷与换手、工具材质和实际扣血、副手附魔与物品快照、力量加成且不重复计算武器属性；幽冥锤起手、唤醒、单次伤害、射程／遮挡、冒险／和平、房间边界、移动目标、配置开关及原有挖矿。
 - `ASGameTests`：云台、Slider 联动、烈阳巨灵冻结、召唤恐鸟、烈焰奴仆结盟、Aether 独占、金牢战利品、配方与可选数据包
+- `ASUtilitySpellGameTests`（15 项）覆盖防御、传送、照明、净化、护符救援和施法动画。
+- `ASCombatSpellGameTests`（16 项）覆盖单发与遮挡、怪物瞄准、贴身命中、友军与免疫、吸血、光环往返、武器加成、横扫范围和铜银地牢卷轴。
 - `ASSpellGameTests`：重力涌动先抛起再砸地、武神突进路径伤害、西风冲击击退方向、旋风卷起并造成伤害、烈阳耀斑自动开火、境云护卫数量、碎岩飞刃齐射与穿透、风暴雷球电弧连锁、冰结球击跟随准星俯仰角
 - `ASV15SpellGameTests`：烈阳耀斑总伤害上限；武神突进可再次施放、烙印后第二段 +50% 伤害并消耗烙印、最后一段落地冲击波；光辉圣枪贯穿两名敌人并在落点爆发；雷暴境云向下方敌人落雷；天鲸之歌伤害/震起敌人并只给盟友缓降和跳跃提升；冰石陨落伤害、冻结、冰寒并把水冻成霜冰
 - `ASMobGameTests`（单独批次）：武神术士和烈阳祭司都会对目标施法并造成伤害、武神术士滑翔落地无摔伤、默认不再自然刷新（刷怪表跟随配置）、战利品表能正常掷出、两者互为盟友
